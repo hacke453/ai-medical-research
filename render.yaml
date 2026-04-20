@@ -1,0 +1,21 @@
+# Example render.yaml for Render.com auto-deploy (edit values before use)
+# Connect this GitHub repo to Render and use this file as reference.
+
+services:
+  - type: web
+    name: curalink-server
+    env: node
+    repo: https://github.com/hacke453/ai-medical-research
+    branch: main
+    buildCommand: npm --prefix server install
+    startCommand: npm --prefix server start
+    envVars:
+      - key: NODE_ENV
+        value: production
+
+staticSites:
+  - name: curalink-client
+    repo: https://github.com/hacke453/ai-medical-research
+    branch: main
+    buildCommand: npm --prefix client run build
+    publishPath: client/dist
